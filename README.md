@@ -22,11 +22,18 @@ Script4_LayerAnnotator.ipynb – adds attributes/labels to vectorized layers and
 
 ## Assets
 
-SCALE.shp (+ sidecars like .dbf, .shx, etc.) — reference geometry for Script2 (rectification).
+The files required for scale calibration and template matching are available in the assets directory:
 
-template.scale.jpg — scale template for Script3 (template matching of the scale on the form).
+SCALE.shp and associated sidecar files (.shx, .dbf, .prj) – reference geometry used by Script 2 for raster rectification.
 
-Sampleform1-5.jpg — five example input forms you can use to verify the pipeline end-to-end.
+template.scale.jpg – reference image used by Script 3 for locating the printed scale bar through template matching.
+
+
+## Sample data
+
+Four sample archaeological section forms are provided in the sample_data directory to demonstrate and test the workflow.
+
+These forms follow the standardised documentation format for which the scripts were developed. Application to other datasets may require adjustments to ROI coordinates, scale parameters, and image-processing settings.
 
 
 # Requirements
@@ -39,41 +46,61 @@ Jupyter / JupyterLab
 
 affine, geopandas, numpy, opencv-python, pandas, matplotlib, rasterio, shapely
 
+
 # Quick start
 
-1) create the environment with requirements.
+## 1) Set up the environment
 
-2) Open Script1_AutoFormPreprocessor.ipynb
+- Install Python 3.12 and the packages listed in requirements.txt.
 
-3) Provide input and output paths.
+- Open the notebooks in Jupyter or JupyterLab.
 
-4) Use your own scanned form or the provided Sampleform.jpg.
+## 2) Script 1 – Preprocessing
 
-5) Run the notebook to clean the image and define the ROI for subsequent steps.
+- Open Script1_AutoFormPreprocessor.ipynb.
 
-6) Open Script2_AutoRectifier.ipynb
+- Configure the input and output directories.
 
-7) Provide input and output paths.
+- Use your own scanned forms or the examples provided in sample_data.
 
-8) Ensure SCALE.shp (and sidecars) are available.
+- Run the notebook to correct scan orientation, extract the relevant regions, and assign file identifiers.
 
-9) Run rectification/alignment and verify the output.
+## 3) Script 2 – Raster rectification
 
-10) Open Script3_Autovectorizer.ipynb
+- Open Script2_AutoRectifier.ipynb.
 
-11) Provide input and output paths.
+- Configure the input and output directories and reference geometry from assets.
 
-12) Ensure template.scale.jpg is available.
+- Run the notebook to rectify and arrange the rasters for GIS processing.
 
-13) The notebook performs scale template matching, edge detection, and vectorization of layers.
+## 4) Script 3 – Vectorisation
 
-14) Open Script4_LayerAnnotator.ipynb
+- Open Script3_AutoVectorizer.ipynb.
 
-15) Provide input and output paths.
+- Configure the required paths and the scale template from assets.
 
-16) Load vector outputs, add layer attributes (IDs, descriptions, notes), and export for use in GIS.
+- Run the notebook to detect section boundaries and generate vector geometries.
 
-Note on “scale”: in Script3, the scale refers to the visual ruler printed on the form (detected via template matching). In Script2, the SCALE shapefile serves as a geometric reference for rectification.
+## 5) Script 4 – Layer annotation
+
+- Open Script4_LayerAnnotator.ipynb.
+
+- Configure the input and output directories.
+
+- Inspect the resulting geometries, assign stratigraphic unit identifiers, and export the annotated outputs.
+
+## Note on scale: 
+In Script 2, the SCALE shapefile provides the geometric reference for rectification. In Script 3, the scale template is used to locate the printed scale bar through template matching.
+
+## Important: 
+Input paths and dataset-specific parameters must be configured before execution. The scripts were developed for standardised 40 × 40 cm section drawings and may require recalibration for other documentation formats.
+
+
+# Versioning and reproducibility
+
+The workflow was developed and evaluated for a specific archaeological documentation dataset. The archived software release is available through Zenodo (see citation below).
+
+The GitHub repository may receive subsequent documentation updates, example files, and minor maintenance improvements. Users seeking to reproduce the published workflow should refer to the software version specified in the corresponding publication.
 
 # How to cite
 
