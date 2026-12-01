@@ -47,6 +47,15 @@ Jupyter / JupyterLab
 affine, geopandas, numpy, opencv-python, pandas, matplotlib, rasterio, shapely
 
 
+## GIS visualisation and coordinate systems
+
+The workflow uses a synthetic spatial arrangement to organise section drawings in GIS. The assigned coordinates do not represent the actual geographic locations of the excavated probes.
+
+When visualising the generated GeoTIFFs and vector polygons in ArcGIS Pro, users are advised to set the map coordinate system to match the CRS assigned in Script 2 (EPSG:5514 in the original workflow). This helps ensure consistent display and alignment of raster and vector outputs.
+
+If the layers appear in different locations, verify their spatial reference properties.
+
+
 # Quick start
 
 ## 1) Set up the environment
